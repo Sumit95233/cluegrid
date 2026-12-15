@@ -1,0 +1,8 @@
+flowchart LR
+    UI[Next.js Workspace] --> API[FastAPI]
+    API --> ING[Ingestion]
+    ING --> N4J[Neo4j]
+    ING --> QD[Qdrant]
+    ING --> DB[DuckDB]
+    API --> RADAR[Radar]
+    RADAR --> REPORT[PDF Report]
