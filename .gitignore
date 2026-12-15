@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+out/
+coverage/
+
+# Local data
+data/uploads/*
+!data/uploads/.gitkeep
+data/duckdb/*
+!data/duckdb/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.log
