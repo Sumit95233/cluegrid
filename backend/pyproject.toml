@@ -1,21 +1,55 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "cluegrid-backend"
 version = "0.1.0"
-description = "Evidence-native investigation backend"
-requires-python = ">=3.11"
+description = "ClueGrid multi-modal fraud and contradiction investigation backend"
+requires-python = ">=3.12,<3.13"
+
 dependencies = [
-  "fastapi>=0.115",
-  "uvicorn[standard]>=0.34",
-  "pydantic-settings>=2.7",
-  "neo4j>=5.27",
-  "qdrant-client>=1.13",
-  "duckdb>=1.1",
-  "python-multipart>=0.0.20",
-  "httpx>=0.28",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "python-multipart>=0.0.20,<1.0",
+    "httpx>=0.28,<1.0",
+    "tenacity>=9.0,<10.0",
+
+    "neo4j>=5.28,<7.0",
+    "qdrant-client>=1.13,<2.0",
+    "duckdb>=1.1,<2.0",
+
+    "pandas>=2.2,<3.0",
+    "pymupdf>=1.25,<2.0",
+    "Pillow>=10.4,<13.0",
+    "reportlab>=4.2,<5.0",
+    "edge-tts>=7.0,<8.0",
+    "rapidfuzz>=3.10,<4.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "ruff>=0.9"]
+dev = [
+    "pytest>=8.3,<10.0",
+    "pytest-asyncio>=0.25,<2.0",
+    "ruff>=0.9,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
 
 [tool.ruff]
+target-version = "py312"
 line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
